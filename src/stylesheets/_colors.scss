@@ -1,0 +1,56 @@
+$green: #86b782;
+$blue: #1ebccd;
+$orange: #f38a3e;
+$violet: #b32059;
+$pink: #ee0b77;
+
+$grey-darkest: #bababa;
+$grey-dark: #cacaca;
+$grey: #dadada;
+$grey-light: #eee;
+$grey-lightest: #fafafa;
+$grey-even-darker: #d7d7d7;
+
+$white: #fff;
+$black: #000;
+$grey-text: rgb(51, 51, 51);
+
+$grey-alpha-03: rgba(255, 255, 255, 0.3);
+
+// Brand colors for use across theme.
+// GAIN: Thoughtworks' palette names kept so the upstream styles still work; values are the GAIN Nov 26 brand.
+// Quadrant colours: first = Not Black, second = data green, third = Vivid Violet, fourth = data blue.
+$black: #001400; //Not Black
+$white: #ffffff; //white
+$wave: #001400; //Not Black (buttons, loader)
+$wave-light: #294f45; //muted text green
+$flamingo: #1a546e; //fourth quadrant (GAIN data palette blue)
+$mist: #f2f0ef; //Off White
+$sapphire: #001400; //first quadrant (Not Black)
+$jade: #7f00ff; //third quadrant (Vivid Violet)
+$turmeric: #294f45; //second quadrant (GAIN data palette green)
+$amethyst: #001400; //hero background (Not Black)
+
+// GAIN accents
+$gain-green: #00ff7f; //Growth Green: fills with Not Black text, or text on Not Black. Never text on light.
+$gain-violet: #7f00ff; //Vivid Violet: links, labels and emphasis on light. Never a background.
+$gain-muted: #294f45;
+
+// Other colors
+$mist-s30: #294f45;
+$mist-s20: #ccd0cc;
+$mist-s10: #e4e2e0;
+$mist-light: #faf9f8;
+$flamingo-s40: #7f00ff;
+
+$button-normal: $wave; //button color
+$button-disabled: #7e7e7e; //disabled state for links and buttons
+
+$link-normal: $black; //links color
+$link-hover: #7f00ff; //links hover state color
+$error-text: #d14234;
+
+$flamingo-dark: #1a546e; //fourth quadrant
+$sapphire-dark: #001400; //first quadrant
+$jade-dark: #7f00ff; //third quadrant
+$turmeric-dark: #294f45; //second quadrant

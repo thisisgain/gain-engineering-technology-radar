@@ -17,34 +17,45 @@ The radar shows a point in time. It is not a mandate: a technology in Caution ca
 
 This project follows the approach of the [Thoughtworks Technology Radar](https://www.thoughtworks.com/radar), which Thoughtworks has published twice a year for over a decade. It is built on their open-source [Build Your Own Radar](https://github.com/thoughtworks/build-your-own-radar) (BYOR) app, which we host ourselves.
 
-We use the same quadrants and rings as Thoughtworks, so the radar is familiar to anyone who has seen theirs.
+We use the same rings as Thoughtworks and the same quadrants, with Platforms widened to Platforms & Infrastructure, so the radar is familiar to anyone who has seen theirs.
 
 ### Quadrants
 
-| Quadrant | What goes here | Examples |
-| --- | --- | --- |
-| **Techniques** | Practices, processes and ways of working | Infrastructure as code, trunk-based development, accessibility testing |
-| **Platforms** | Things we build on or deploy to | AWS, WP Engine, Netlify |
-| **Tools** | Software that helps us build, test, ship and run things | GitHub Actions, Terraform, Playwright |
-| **Languages & Frameworks** | Languages and the frameworks and libraries written in them | PHP, TypeScript, WordPress, React |
+| Quadrant                       | What goes here                                                                                        | Examples                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Techniques**                 | Practices, processes and ways of working                                                              | Automated deployments, accessible by default, infrastructure as code |
+| **Platforms & Infrastructure** | Where things run: cloud, managed hosting and infrastructure services                                  | AWS, Azure, WP Engine, Acquia, Cloudflare                            |
+| **Tools**                      | Software that helps us build, test, ship, run and measure things, and the platforms we integrate with | GitHub Actions, Sentry, Terraform, GA4, HubSpot, Optimizely          |
+| **Languages & Frameworks**     | Languages, frameworks and libraries, including the CMS and commerce platforms we build in             | PHP, TypeScript, React, WordPress, Drupal, Shopify, Strapi           |
 
-The examples show where things would go; they are not the agreed entries.
+A simple test for where something goes: if we **build the site in it**, it's Languages & Frameworks; if the site **runs on it**, it's Platforms & Infrastructure; if we **use it alongside or integrate with it**, it's Tools.
 
 ### Rings
 
-| Ring | Meaning |
-| --- | --- |
-| **Adopt** | Our default. We use it on client work and recommend it unless there's a good reason not to. |
-| **Trial** | Worth using on a real project where the risk can be managed. We're building experience with it. |
-| **Assess** | Worth exploring, for example a spike or an internal project, to understand how it could help us. Not ready for client work yet. |
-| **Caution** | Proceed carefully. Don't start new work with it. Existing use is fine, but plan for alternatives. |
+| Ring        | Meaning                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Adopt**   | Our default. We use it on client work and recommend it unless there's a good reason not to.                                     |
+| **Trial**   | Worth using on a real project where the risk can be managed. We're building experience with it.                                 |
+| **Assess**  | Worth exploring, for example a spike or an internal project, to understand how it could help us. Not ready for client work yet. |
+| **Caution** | Proceed carefully. Don't start new work with it. Existing use is fine, but plan for alternatives.                               |
 
 Thoughtworks renamed its fourth ring from Hold to Caution, and we follow that.
+
+## Core stack
+
+Some technologies are established at GAIN: WordPress, Drupal, AWS, the hosting platforms our clients are on, and the like. They aren't moving, so on the radar they would only crowd the rings. Instead they are listed in a **Core stack** table under the radar, with their quadrant, and the table can be filtered by quadrant.
+
+- **Joining the core stack:** we already use it on client projects to some degree, and it is an established part of how we deliver rather than something we are actively evaluating or changing our view on.
+- **Leaving it:** as soon as our view changes (for example we start moving away from it), it goes back onto the radar in the right ring.
+
+To move an entry into the core stack, add `"core": true` and remove its `ring` and `status`. To move it back, do the reverse.
 
 ## How it works
 
 - **App:** a self-hosted copy of Thoughtworks BYOR, with GAIN branding.
-- **Data:** a single JSON file in this repo holds every entry ("blip"). Changing the radar means editing that file.
+- **Data:** every entry ("blip") lives in [`data/radar.json`](data/radar.json). Changing the radar means editing that file.
+- **Settings:** the title, subtitle, quadrant names and ring names are in [`radar.config.js`](radar.config.js).
+- **Branding:** GAIN's Nov 26 brand. Colours are mapped onto the upstream colour variables in `src/stylesheets/_colors.scss`, and the GAIN layer (fonts, header, hero, footer, Core stack) is in `src/stylesheets/_gain.scss`.
 - **Hosting:** deployed to Netlify. Every merge to `main` publishes a new version, and pull requests get a preview link.
 
 Each blip looks like this:
@@ -54,24 +65,42 @@ Each blip looks like this:
   "name": "GitHub Actions",
   "ring": "Adopt",
   "quadrant": "Tools",
-  "status": "No Change",
+  "status": "New",
   "description": "Our standard CI/CD for client projects, including WP Engine deploys."
 }
 ```
 
-| Field | Notes |
-| --- | --- |
-| `name` | The technology, tool or technique. |
-| `ring` | One of Adopt, Trial, Assess, Caution. |
-| `quadrant` | One of Techniques, Platforms, Tools, Languages & Frameworks. |
-| `status` | New, Moved In, Moved Out or No Change, compared with the last published radar. |
-| `description` | Why it sits where it does. Basic HTML is allowed (links, lists, bold). |
+| Field         | Notes                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `name`        | The technology, tool or technique.                                                                                     |
+| `ring`        | One of Adopt, Trial, Assess, Caution.                                                                                  |
+| `quadrant`    | One of Techniques, Platforms & Infrastructure, Tools, Languages & Frameworks.                                          |
+| `status`      | New, Moved In, Moved Out or No Change, compared with the last published radar.                                         |
+| `core`        | Optional. `true` lists the entry in the Core stack table instead of on the radar; it then needs no `ring` or `status`. |
+| `description` | Why it sits where it does. Basic HTML is allowed (links, lists, bold). The site is public, so don't name clients.      |
+
+## Running it locally
+
+You need Node.js 24 (see [`.nvmrc`](.nvmrc); with nvm, run `nvm use`).
+
+```bash
+npm install
+npm run dev              # http://localhost:8080, reloads as you edit
+npm run validate:data    # check data/radar.json
+npm run build            # production build into dist/
+```
+
+Each quadrant can hold up to 8 entries in Adopt, 22 in Trial, 17 in Assess and 18 in Caution. Past that, the ring's entries collapse into one grouped marker, and `validate:data` warns you. An entry whose quadrant or ring name doesn't match `radar.config.js` would be silently left off the radar, so the validator fails the build instead.
+
+## Deployment
+
+Netlify builds from [`netlify.toml`](netlify.toml): it validates the data, runs `npm run build` and publishes `dist/`. Every merge to `main` goes live, and pull requests get a deploy preview.
 
 ## Contributing
 
 1. Create a branch.
-2. Add, move or remove a blip in the data file.
-3. Open a pull request explaining the change: what you've seen on projects, what's changed, and links to anything useful.
+2. Add, move or remove a blip in `data/radar.json`, and run `npm run validate:data`.
+3. Open a pull request explaining the change: what you've seen on projects, what's changed, and links to anything useful. Check the deploy preview.
 4. The change is discussed and reviewed by the Engineering team, then merged.
 5. Netlify publishes the updated radar automatically.
 
@@ -81,13 +110,15 @@ Fuller contribution guidelines will follow once the radar is up and running.
 
 Early setup. Next steps:
 
-- [ ] Bring in the Thoughtworks BYOR code
-- [ ] Add the GAIN data file, configuration and Netlify setup
-- [ ] Load the radar on its home page by default
-- [ ] Apply GAIN branding
-- [ ] Agree the first set of blips with the team
+- [x] Bring in the Thoughtworks BYOR code
+- [x] Add the GAIN data file, configuration and Netlify setup
+- [x] Load the radar on its home page by default
+- [ ] Connect the repo to Netlify
+- [x] Apply GAIN branding
+- [x] Add the Core stack table
+- [ ] Review the draft entries with the team
 - [ ] Agree a review cadence
 
 ## Licence
 
-Build Your Own Radar is © Thoughtworks and licensed under the [GNU Affero General Public License v3.0](https://github.com/thoughtworks/build-your-own-radar/blob/master/LICENSE.md). This repository, including our changes, is public and uses the same licence.
+Build Your Own Radar is © Thoughtworks and licensed under the [GNU Affero General Public License v3.0](https://github.com/thoughtworks/build-your-own-radar/blob/master/LICENSE.md). This repository, including our changes, is public and uses the same licence. It is based on upstream commit [`3379de7`](https://github.com/thoughtworks/build-your-own-radar/commit/3379de7db36ce86af7b2607429be0b5f888c8120) (v1.2.1, April 2026); the upstream README is kept in [`docs/BYOR-README.md`](docs/BYOR-README.md).

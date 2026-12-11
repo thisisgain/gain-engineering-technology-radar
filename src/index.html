@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GAIN Engineering Technology Radar: the techniques, platforms, tools and frameworks our Engineering team uses, is trying, is watching and is moving away from."
+    />
+    <link href="/images/favicon.svg" rel="icon" type="image/svg+xml" />
+    <title>GAIN Engineering Technology Radar</title>
+  </head>
+
+  <body>
+    <header class="input-sheet__logo gain-header">
+      <div class="gain-header__inner">
+        <a href="/" class="gain-header__logo"><img src="/images/gain-logo.svg" alt="GAIN" width="140" height="40" /></a>
+      </div>
+    </header>
+    <div class="hero-banner">
+      <div class="hero-banner__wrapper">
+        <p class="hero-banner__eyebrow">GAIN Engineering</p>
+        <h1 class="hero-banner__title-text">Technology <span class="gain-highlight">Radar</span></h1>
+      </div>
+    </div>
+    <main>
+      <div id="pdf-cover-page">
+        <div class="pdf-banner-image gain-pdf-banner">
+          <img src="/images/gain-logo-white.svg" alt="GAIN" width="210" height="60" />
+        </div>
+        <h1 class="pdf-title"></h1>
+        <div class="pdf-powered-by-text">
+          <span>GAIN Engineering</span>
+        </div>
+      </div>
+      <div class="helper-description home-page">
+        <p>Loading the GAIN Engineering Technology Radar.</p>
+        <span class="loader-text">
+          <span class="loader-text__title">Building the radar...</span>
+          <p>This only takes a few seconds.</p>
+          <div class="loader-wrapper">
+            <div style="animation-delay: 0s"></div>
+            <div style="animation-delay: 0.25s"></div>
+            <div style="animation-delay: 0.75s"></div>
+            <div style="animation-delay: 0.5s"></div>
+          </div>
+        </span>
+      </div>
+      <div id="error-container" class="error-container home-page"></div>
+      <!-- Kept (hidden) because the app's error handling expects it. GAIN always loads its own data file. -->
+      <div class="input-sheet-form home-page">
+        <p>The radar data could not be loaded.</p>
+        <form id="byor-form-submit" method="get">
+          <input type="text" name="documentId" id="document-input" aria-label="Radar data URL" />
+        </form>
+      </div>
+      <div class="graph-header"></div>
+      <div id="radar">
+        <p class="no-blip-text">There are no entries in this quadrant yet.</p>
+      </div>
+      <div class="all-quadrants-mobile show-all-quadrants-mobile"></div>
+      <div class="graph-footer"></div>
+      <section id="core-stack" class="core-stack" aria-label="Core stack"></section>
+    </main>
+    <footer class="gain-footer">
+      <div class="pdf-footer">
+        <div class="pdf-powered-by-text">
+          <div class="pdf-footer-title">GAIN Engineering Technology Radar</div>
+          <a class="radar-link" id="generated-radar-link" href="/">View the live radar</a>
+        </div>
+      </div>
+      <div class="gain-footer__inner">
+        <p class="gain-footer__legal">
+          © THIS IS GAIN LTD <span class="js-year">2026</span> · <a href="https://thisisgain.com">THISISGAIN.COM</a>
+        </p>
+        <p class="gain-footer__credit">
+          Built on the open-source
+          <a href="https://github.com/thoughtworks/build-your-own-radar">Build Your Own Radar</a> by Thoughtworks
+          (AGPL-3.0). Our
+          <a href="https://github.com/thisisgain/gain-engineering-technology-radar">source code is on GitHub</a>.
+        </p>
+      </div>
+    </footer>
+    <div class="pdf-page-footer">
+      <div class="footer-left">© THIS IS GAIN LTD <span class="js-year">2026</span> · THISISGAIN.COM</div>
+      <div class="footer-right">
+        GAIN Engineering Technology Radar, <span class="footer-date">dd/mm/yyyy</span> |
+        <span class="footer-page-number">00</span>
+      </div>
+    </div>
+  </body>
+</html>

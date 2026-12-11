@@ -1,0 +1,16 @@
+# Netlify build settings for the GAIN Engineering Technology Radar.
+# Node version comes from .nvmrc.
+
+[build]
+  command = "npm run validate:data && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Cypress is only used for end-to-end tests; skip its large binary download on Netlify
+  CYPRESS_INSTALL_BINARY = "0"
+
+# Always fetch the latest radar data rather than a cached copy
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

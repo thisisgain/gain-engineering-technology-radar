@@ -1,0 +1,370 @@
+// GAIN Engineering Technology Radar: brand layer (GAIN Nov 26 brand).
+// Loaded last so it overrides the upstream Build Your Own Radar styles.
+@import 'colors';
+@import 'fonts';
+@import 'mediaqueries';
+@import 'layout';
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/InterTight-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/InterTight-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/InterTight-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/InterTight-SemiBold.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('/fonts/AnonymousPro-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@mixin gain-label {
+  font-family: $monoFontFamily;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+body {
+  color: $black;
+}
+
+a {
+  color: $gain-violet;
+}
+
+// ---------- Header ----------
+// Same left edge as the hero, radar and footer
+@mixin gain-wrapper {
+  margin: auto;
+  width: 90%;
+
+  @include layout-margin(1, $screen-small);
+  @include layout-margin(1, $screen-medium);
+  @include layout-margin(1, $screen-large);
+  @include layout-margin(1, $screen-xlarge);
+  @include layout-margin(1, $screen-xxlarge);
+  @include layout-margin(1, $screen-xxxlarge);
+}
+
+header.gain-header {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 0;
+  text-align: left;
+  background: $white;
+
+  .gain-header__inner {
+    @include gain-wrapper;
+  }
+
+  .gain-header__logo {
+    display: inline-flex;
+    border: 0;
+
+    img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+  }
+}
+
+// ---------- Hero ----------
+.hero-banner {
+  background-color: $black !important;
+  background-image: url('/images/growth-icon-green.svg') !important;
+  background-repeat: no-repeat !important;
+  background-size: auto 70% !important;
+  background-position: right 6% center !important;
+  color: $white;
+
+  @include media-query-medium {
+    background-size: auto 80% !important;
+    background-position: right 8% center !important;
+  }
+
+  .hero-banner__eyebrow {
+    @include gain-label;
+    color: $gain-green;
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+
+  .hero-banner__title-text {
+    font-family: $baseFontFamily !important;
+    font-weight: 500 !important;
+    color: $white;
+    margin: 0;
+  }
+
+  .gain-highlight {
+    color: $gain-green;
+  }
+
+  .hero-banner__subtitle-text {
+    font-weight: 400;
+    color: $white;
+    opacity: 0.9;
+  }
+}
+
+// ---------- Radar ----------
+// Hidden: the upstream landing form and its Thoughtworks copy (GAIN always loads its own data)
+.input-sheet-form,
+.landing-disclaimer-text {
+  display: none !important;
+}
+
+.quadrant-subnav .quadrant-subnav__list-item,
+.quadrant-table,
+.search-container,
+#radar {
+  font-family: $baseFontFamily;
+}
+
+.buttons {
+  .buttons__wave-btn {
+    background-color: $black !important;
+    color: $white !important;
+    font-family: $baseFontFamily;
+    font-weight: 600;
+    border-radius: 0;
+
+    &:hover {
+      background-color: $gain-green !important;
+      color: $black !important;
+    }
+  }
+}
+
+#radar svg text.line-text {
+  @include gain-label;
+  font-size: 14px !important;
+}
+
+// ---------- Core stack ----------
+.core-stack {
+  @include gain-wrapper;
+  margin-top: 64px;
+  margin-bottom: 32px;
+
+  .core-stack__eyebrow {
+    @include gain-label;
+    color: $gain-violet;
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+
+  .core-stack__title {
+    font-family: $baseFontFamily;
+    font-weight: 500;
+    font-size: 2rem;
+    margin: 0 0 12px;
+
+    @include media-query-large {
+      font-size: 2.5rem;
+    }
+  }
+
+  .core-stack__intro {
+    max-width: 720px;
+    color: $gain-muted;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+
+  .core-stack__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .core-stack__filter {
+    font-family: $baseFontFamily;
+    font-size: 15px;
+    padding: 8px 14px;
+    border: 1px solid $black;
+    background: $white;
+    color: $black;
+    cursor: pointer;
+
+    .core-stack__count {
+      @include gain-label;
+      font-size: 12px;
+      margin-left: 4px;
+      color: $gain-muted;
+    }
+
+    &:hover {
+      background: $mist;
+    }
+
+    &[aria-pressed='true'] {
+      background: $gain-green;
+      border-color: $gain-green;
+
+      .core-stack__count {
+        color: $black;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gain-violet;
+      outline-offset: 2px;
+    }
+  }
+
+  .core-stack__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.45;
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid $mist-s20;
+    }
+
+    thead th {
+      @include gain-label;
+      font-size: 12px;
+      color: $gain-violet;
+      border-bottom: 2px solid $black;
+    }
+
+    .core-stack__name {
+      font-weight: 600;
+      width: 22%;
+    }
+
+    .core-stack__quadrant {
+      width: 26%;
+      white-space: nowrap;
+    }
+
+    .core-stack__description {
+      color: $gain-muted;
+    }
+  }
+
+  .core-stack__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+
+    &.first {
+      background: $sapphire;
+    }
+    &.second {
+      background: $turmeric;
+    }
+    &.third {
+      background: $jade;
+    }
+    &.fourth {
+      background: $flamingo;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .core-stack__table {
+      thead {
+        display: none;
+      }
+      tr {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid $mist-s20;
+      }
+      th,
+      td {
+        display: block;
+        border: 0;
+        padding: 2px 0;
+        width: auto !important;
+      }
+    }
+  }
+}
+
+// ---------- Footer ----------
+footer.gain-footer {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 48px 0 0 !important;
+  padding: 32px 0;
+  background: $black;
+  color: $white;
+
+  .gain-footer__inner {
+    @include gain-wrapper;
+  }
+
+  .gain-footer__inner p {
+    margin: 0 0 8px;
+    text-align: left !important;
+    font-size: 14px !important;
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+
+  .gain-footer__legal {
+    @include gain-label;
+
+    a {
+      color: $white;
+      text-decoration: none;
+    }
+  }
+
+  .gain-footer__credit {
+    font-family: $baseFontFamily;
+    color: $white;
+    opacity: 0.8;
+
+    a {
+      color: $gain-green;
+    }
+  }
+}
+
+// ---------- Print / PDF ----------
+.gain-pdf-banner {
+  background: $black;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  padding-left: 48px;
+}
+
+@media print {
+  .core-stack {
+    display: none;
+  }
+}

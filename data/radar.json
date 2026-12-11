@@ -1,0 +1,465 @@
+[
+  {
+    "name": "Performance and Core Web Vitals",
+    "ring": "Adopt",
+    "quadrant": "Techniques",
+    "status": "Moved In",
+    "description": "Speed, caching and Core Web Vitals are checked on every build and during support, using Lighthouse and real-user data, not left to a one-off audit."
+  },
+  {
+    "name": "Component libraries and design systems",
+    "ring": "Adopt",
+    "quadrant": "Techniques",
+    "status": "Moved In",
+    "description": "Front ends are built as reusable components, documented in Storybook, so designs stay consistent and sites are cheaper to extend."
+  },
+  {
+    "name": "Error and uptime monitoring on live sites",
+    "ring": "Adopt",
+    "quadrant": "Techniques",
+    "status": "New",
+    "description": "Every live site we look after has error tracking, uptime and SSL certificate monitoring in place, so we hear about problems before the client does."
+  },
+  {
+    "name": "Client-side experimentation",
+    "ring": "Adopt",
+    "quadrant": "Techniques",
+    "status": "New",
+    "description": "A/B, multivariate and personalisation tests built on top of client sites through experimentation platforms. A core service of our experimentation team."
+  },
+  {
+    "name": "Headless and decoupled CMS",
+    "ring": "Trial",
+    "quadrant": "Techniques",
+    "status": "Moved In",
+    "description": "A CMS serving content through APIs to a separate front end, for example Strapi or Drupal with Next.js. Worth it where content is reused across channels or the front end needs to be app-like; not the default for a marketing site."
+  },
+  {
+    "name": "Infrastructure as code",
+    "ring": "Trial",
+    "quadrant": "Techniques",
+    "status": "No Change",
+    "description": "Defining hosting with Terraform rather than clicking through consoles, so environments are repeatable and reviewable. In use on some cloud projects; only a few of the team are confident with it yet, so it is a growth area."
+  },
+  {
+    "name": "AI-assisted development",
+    "ring": "Trial",
+    "quadrant": "Techniques",
+    "status": "New",
+    "description": "Using coding assistants such as Claude Code for scaffolding, refactoring, code review and documentation. We are building shared prompts and skills; output is always reviewed by a developer."
+  },
+  {
+    "name": "Automated testing in pipelines",
+    "ring": "Trial",
+    "quadrant": "Techniques",
+    "status": "No Change",
+    "description": "Unit, integration and end-to-end tests that run on every pull request. Strong on some projects, missing on others; we want it to become the norm."
+  },
+  {
+    "name": "AI-ready content and MCP integrations",
+    "ring": "Assess",
+    "quadrant": "Techniques",
+    "status": "New",
+    "description": "Making site content usable by AI tools: vectorised content indexes, on-site AI assistants and Model Context Protocol servers that connect content to tools like Copilot."
+  },
+  {
+    "name": "Server-side experimentation",
+    "ring": "Assess",
+    "quadrant": "Techniques",
+    "status": "New",
+    "description": "Running tests on the server or at the edge rather than in the browser, avoiding flicker and allowing deeper tests. Interest in the team, no client work yet."
+  },
+  {
+    "name": "Manual deployments (FTP and editing on live)",
+    "ring": "Caution",
+    "quadrant": "Techniques",
+    "status": "No Change",
+    "description": "Uploading files by hand or changing code directly on production. Still found on inherited sites; move them onto a pipeline as part of onboarding."
+  },
+  {
+    "name": "Vercel",
+    "ring": "Assess",
+    "quadrant": "Platforms & Infrastructure",
+    "status": "New",
+    "description": "Potential for hosting for Next.js front ends."
+  },
+  {
+    "name": "Netlify",
+    "ring": "Adopt",
+    "quadrant": "Platforms & Infrastructure",
+    "status": "Moved In",
+    "description": "Simple hosting for static and JAMstack sites with deploy previews. This radar is hosted on it."
+  },
+  {
+    "name": "20i",
+    "ring": "Trial",
+    "quadrant": "Platforms & Infrastructure",
+    "status": "No Change",
+    "description": "UK managed hosting provider, used for some smaller client sites - Potential to look at migrating away and into WP Engine or similar."
+  },
+  {
+    "name": "Sentry",
+    "ring": "Adopt",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Error tracking and uptime monitoring for the sites we build and support."
+  },
+  {
+    "name": "Storybook",
+    "ring": "Adopt",
+    "quadrant": "Tools",
+    "status": "New",
+    "description": "Building and documenting UI components in isolation."
+  },
+  {
+    "name": "Claude Code",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "New",
+    "description": "AI coding assistant used for development, code review and experiment builds, with shared skills built by the team."
+  },
+  {
+    "name": "Jest",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "New",
+    "description": "Unit testing for JavaScript and TypeScript."
+  },
+  {
+    "name": "Elasticsearch and OpenSearch",
+    "ring": "Adopt",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Search engines for large or complex site search."
+  },
+  {
+    "name": "Apache Solr",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Search platform used widely with Drupal through Search API."
+  },
+  {
+    "name": "TrackSSL",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "SSL certificate expiry monitoring across live sites."
+  },
+  {
+    "name": "HubSpot",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "CRM and marketing automation. We are going through the HubSpot accelerator programme to offer integration partner services."
+  },
+  {
+    "name": "Klaviyo",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Email and SMS marketing, common with e-commerce clients. Early discussions on offering enhanced solution support."
+  },
+  {
+    "name": "Salesforce",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "The CRM we integrate with most. We integrate with it but do not build inside it (Apex, SOQL) ourselves."
+  },
+  {
+    "name": "VWO",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Experimentation and conversion optimisation platform, used for client testing programmes."
+  },
+  {
+    "name": "AB Tasty",
+    "ring": "Trial",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Experimentation and personalisation platform, used for client testing programmes."
+  },
+  {
+    "name": "New Relic",
+    "ring": "Assess",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Application performance monitoring, for deeper insight than error tracking alone."
+  },
+  {
+    "name": "CiviCRM",
+    "ring": "Assess",
+    "quadrant": "Tools",
+    "status": "No Change",
+    "description": "Open-source CRM for charities and non-profits, run alongside Drupal or WordPress. We have limited experience so far, mainly supporting integrations where a third party manages the CRM."
+  },
+  {
+    "name": "Bitbucket and Bitbucket Pipelines",
+    "ring": "Caution",
+    "quadrant": "Tools",
+    "status": "New",
+    "description": "Still holds some older repositories. New work goes on GitHub, and we are moving the remaining pipelines to GitHub Actions."
+  },
+  {
+    "name": "Gulp and Ruby Sass",
+    "ring": "Caution",
+    "quadrant": "Tools",
+    "status": "New",
+    "description": "Older front-end build chains found on legacy themes. Replace with Vite or the Dart Sass npm package when a project is next worked on."
+  },
+  {
+    "name": "TypeScript",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Considered for new JavaScript code, front end and back end projects."
+  },
+  {
+    "name": "React",
+    "ring": "Adopt",
+    "quadrant": "Languages & Frameworks",
+    "status": "No Change",
+    "description": "Our preferred JavaScript library for interactive front ends. We are standardising on React for internal support."
+  },
+  {
+    "name": "Next.js",
+    "ring": "Adopt",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Our preferred React framework for headless front ends and web applications."
+  },
+  {
+    "name": "Tailwind CSS",
+    "ring": "Assess",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Utility-first CSS framework."
+  },
+  {
+    "name": "Strapi",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "No Change",
+    "description": "Open-source headless CMS on Node.js, used on live client builds alongside Next.js."
+  },
+  {
+    "name": "Shopify",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "No Change",
+    "description": "Hosted e-commerce platform with Liquid themes and apps. We are looking to grow our Shopify capability and want to use it on more client builds."
+  },
+  {
+    "name": "WooCommerce",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "E-commerce inside WordPress, where a separate commerce platform would be overkill."
+  },
+  {
+    "name": "Acquia Site Studio",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Low-code page builder for Drupal on Acquia. Works well for large estates, but has its own way of building that takes learning."
+  },
+  {
+    "name": "Webflow",
+    "ring": "Trial",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Visual site builder and hosted CMS. We are testing it on some new client projects where the client's team wants to own design changes."
+  },
+  {
+    "name": "Contentful",
+    "ring": "Assess",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "SaaS headless CMS. Some past experience; a candidate for future headless work where the client wants a managed service."
+  },
+  {
+    "name": "Prismic",
+    "ring": "Assess",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "SaaS headless CMS with a slice-based page builder. A candidate for future headless work."
+  },
+  {
+    "name": "React Native",
+    "ring": "Assess",
+    "quadrant": "Languages & Frameworks",
+    "status": "No Change",
+    "description": "Cross-platform mobile apps with React. Has needed contractor support before; an area to grow if app work increases."
+  },
+  {
+    "name": "Craft CMS",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "No Change",
+    "description": "Flexible PHP CMS with strong content modelling. Only a few of the team know it well, so we support existing Craft sites but don't recommend it for new builds."
+  },
+  {
+    "name": "Drupal 7",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "End of life. Migrate existing sites to current Drupal; no new work."
+  },
+  {
+    "name": "Vue and Nuxt",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Still supported on existing sites, but we are moving new work to React and Next.js because more of the team can support it."
+  },
+  {
+    "name": "Angular and AngularJS",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "AngularJS is end of life. For new work we choose React for better internal support."
+  },
+  {
+    "name": "jQuery",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Common on older CMS sites. Don't add it to new work; modern browser JavaScript does the job."
+  },
+  {
+    "name": "Elementor",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "Drag-and-drop WordPress page builder. Heavy front-end output and content locked into its own format make sites slow and hard to maintain. Use Gutenberg blocks for new work."
+  },
+  {
+    "name": "Divi",
+    "ring": "Caution",
+    "quadrant": "Languages & Frameworks",
+    "status": "New",
+    "description": "WordPress theme and page builder. Same issues as other page builders: slow pages and content tied to the builder. Use Gutenberg blocks for new work."
+  },
+  {
+    "name": "Accessible by default",
+    "quadrant": "Techniques",
+    "core": true,
+    "description": "We build to WCAG 2.2 AA from the start rather than fixing at the end, and test with assistive technology. Accessibility is part of our heritage and something clients ask us about by name."
+  },
+  {
+    "name": "Automated deployments via CI/CD",
+    "quadrant": "Techniques",
+    "core": true,
+    "description": "Every site we build or support should deploy through a pipeline, not by hand. Our standard pattern is GitHub Actions deploying to the hosting platform, with separate development, staging and production environments."
+  },
+  {
+    "name": "Containerised local development",
+    "quadrant": "Techniques",
+    "core": true,
+    "description": "Docker-based local environments, built on our shared toolbox image, so every developer runs the same stack and new starters are productive on day one."
+  },
+  {
+    "name": "Acquia Cloud Platform",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Our default managed hosting for enterprise Drupal sites and estates."
+  },
+  {
+    "name": "AWS",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Our main public cloud for custom applications and infrastructure: EC2, ECS, Lambda, S3, CloudFront and Cognito among others."
+  },
+  {
+    "name": "Cloudflare",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "DNS, CDN, caching and web application firewall in front of client sites."
+  },
+  {
+    "name": "WP Engine",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Our default managed hosting for WordPress, with GitHub Actions deployments and staging environments."
+  },
+  {
+    "name": "Google Cloud Platform",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Used on some client projects; usually the client's choice rather than ours."
+  },
+  {
+    "name": "Microsoft Azure",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Used where clients are Microsoft-centric, including App Services, Functions, Service Bus and API Management, provisioned with Terraform. Fewer of the team are experienced here than with AWS."
+  },
+  {
+    "name": "Pantheon",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Managed hosting for Drupal and WordPress, used on some client estates."
+  },
+  {
+    "name": "SearchStax",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Managed Solr hosting for site search, mainly on Drupal sites."
+  },
+  {
+    "name": "Upsun",
+    "quadrant": "Platforms & Infrastructure",
+    "core": true,
+    "description": "Git-driven platform hosting (formerly Platform.sh) for Drupal and other PHP applications."
+  },
+  {
+    "name": "Docker",
+    "quadrant": "Tools",
+    "core": true,
+    "description": "Local development environments and containerised builds, based on GAIN's shared toolbox image."
+  },
+  {
+    "name": "GitHub",
+    "quadrant": "Tools",
+    "core": true,
+    "description": "Our main home for code: repositories, pull requests and code review."
+  },
+  {
+    "name": "GitHub Actions",
+    "quadrant": "Tools",
+    "core": true,
+    "description": "Our standard CI/CD for building, testing and deploying client sites."
+  },
+  {
+    "name": "Google Analytics 4",
+    "quadrant": "Tools",
+    "core": true,
+    "description": "The analytics platform we integrate with most often, and the default for measuring experiments."
+  },
+  {
+    "name": "Google Tag Manager",
+    "quadrant": "Tools",
+    "core": true,
+    "description": "How we add and manage tracking and tags on client sites."
+  },
+  {
+    "name": "Drupal",
+    "quadrant": "Languages & Frameworks",
+    "core": true,
+    "description": "Our CMS for complex, enterprise and public sector sites (Drupal 10 and 11), including multilingual, multisite and decoupled builds."
+  },
+  {
+    "name": "PHP",
+    "quadrant": "Languages & Frameworks",
+    "core": true,
+    "description": "The language behind WordPress, Drupal, Craft, Laravel and Symfony, and most of our back-end work."
+  },
+  {
+    "name": "WordPress",
+    "quadrant": "Languages & Frameworks",
+    "core": true,
+    "description": "Our main CMS for marketing and corporate sites: custom themes, Gutenberg blocks, ACF and Timber, plugins and Multisite networks."
+  }
+]
