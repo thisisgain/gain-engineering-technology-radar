@@ -113,7 +113,7 @@ Early setup. Next steps:
 - [x] Bring in the Thoughtworks BYOR code
 - [x] Add the GAIN data file, configuration and Netlify setup
 - [x] Load the radar on its home page by default
-- [ ] Connect the repo to Netlify
+- [x] Connect the repo to Netlify
 - [x] Apply GAIN branding
 - [x] Add the Core stack table
 - [ ] Review the draft entries with the team
